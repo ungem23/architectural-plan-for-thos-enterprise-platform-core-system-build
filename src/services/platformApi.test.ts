@@ -34,7 +34,7 @@ describe('getDashboardData', () => {
     );
 
     await expect(getDashboardData()).resolves.toEqual(apiData);
-    expect(fetchMock).toHaveBeenCalledWith('https://platform.example.test/dashboard', {
+    expect(fetchMock).toHaveBeenCalledWith('https://platform.example.test/api/dashboard', {
       headers: { Accept: 'application/json' },
     });
   });
