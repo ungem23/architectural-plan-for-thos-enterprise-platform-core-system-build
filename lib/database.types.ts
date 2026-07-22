@@ -3,7 +3,7 @@ export type Json = string | number | boolean | null | { [key: string]: Json | un
 export type OrderStatus = 'pending' | 'preparing' | 'ready' | 'delivered' | 'cancelled';
 export type EventStatus = 'draft' | 'scheduled' | 'live' | 'closed';
 
-export interface Database {
+export type Database = {
   public: {
     Tables: {
       venues: {
@@ -25,7 +25,15 @@ export interface Database {
           created_at?: string;
           updated_at?: string;
         };
-        Update: Partial<Database['public']['Tables']['venues']['Insert']>;
+        Update: {
+          id?: string;
+          name?: string;
+          slug?: string;
+          address?: string | null;
+          timezone?: string;
+          created_at?: string;
+          updated_at?: string;
+        };
         Relationships: [];
       };
       events: {
@@ -53,8 +61,27 @@ export interface Database {
           created_at?: string;
           updated_at?: string;
         };
-        Update: Partial<Database['public']['Tables']['events']['Insert']>;
-        Relationships: [];
+        Update: {
+          id?: string;
+          venue_id?: string;
+          name?: string;
+          slug?: string;
+          starts_at?: string;
+          ends_at?: string | null;
+          status?: EventStatus;
+          ordering_open?: boolean;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'events_venue_id_fkey';
+            columns: ['venue_id'];
+            isOneToOne: false;
+            referencedRelation: 'venues';
+            referencedColumns: ['id'];
+          },
+        ];
       };
       guests: {
         Row: {
@@ -75,8 +102,24 @@ export interface Database {
           access_token?: string;
           created_at?: string;
         };
-        Update: Partial<Database['public']['Tables']['guests']['Insert']>;
-        Relationships: [];
+        Update: {
+          id?: string;
+          event_id?: string;
+          full_name?: string;
+          email?: string | null;
+          table_label?: string | null;
+          access_token?: string;
+          created_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'guests_event_id_fkey';
+            columns: ['event_id'];
+            isOneToOne: false;
+            referencedRelation: 'events';
+            referencedColumns: ['id'];
+          },
+        ];
       };
       orders: {
         Row: {
@@ -97,8 +140,31 @@ export interface Database {
           created_at?: string;
           updated_at?: string;
         };
-        Update: Partial<Database['public']['Tables']['orders']['Insert']>;
-        Relationships: [];
+        Update: {
+          id?: string;
+          event_id?: string;
+          guest_id?: string;
+          status?: OrderStatus;
+          notes?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'orders_event_id_fkey';
+            columns: ['event_id'];
+            isOneToOne: false;
+            referencedRelation: 'events';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'orders_guest_id_fkey';
+            columns: ['guest_id'];
+            isOneToOne: false;
+            referencedRelation: 'guests';
+            referencedColumns: ['id'];
+          },
+        ];
       };
       order_items: {
         Row: {
@@ -119,8 +185,31 @@ export interface Database {
           notes?: string | null;
           created_at?: string;
         };
-        Update: Partial<Database['public']['Tables']['order_items']['Insert']>;
-        Relationships: [];
+        Update: {
+          id?: string;
+          order_id?: string;
+          menu_item_id?: string;
+          quantity?: number;
+          unit_price?: number;
+          notes?: string | null;
+          created_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'order_items_order_id_fkey';
+            columns: ['order_id'];
+            isOneToOne: false;
+            referencedRelation: 'orders';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'order_items_menu_item_id_fkey';
+            columns: ['menu_item_id'];
+            isOneToOne: false;
+            referencedRelation: 'menu_items';
+            referencedColumns: ['id'];
+          },
+        ];
       };
       menu_categories: {
         Row: {
@@ -137,8 +226,22 @@ export interface Database {
           sort_order?: number;
           created_at?: string;
         };
-        Update: Partial<Database['public']['Tables']['menu_categories']['Insert']>;
-        Relationships: [];
+        Update: {
+          id?: string;
+          venue_id?: string;
+          name?: string;
+          sort_order?: number;
+          created_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'menu_categories_venue_id_fkey';
+            columns: ['venue_id'];
+            isOneToOne: false;
+            referencedRelation: 'venues';
+            referencedColumns: ['id'];
+          },
+        ];
       };
       menu_items: {
         Row: {
@@ -163,19 +266,43 @@ export interface Database {
           created_at?: string;
           updated_at?: string;
         };
-        Update: Partial<Database['public']['Tables']['menu_items']['Insert']>;
-        Relationships: [];
+        Update: {
+          id?: string;
+          category_id?: string;
+          name?: string;
+          description?: string | null;
+          price?: number;
+          is_available?: boolean;
+          sort_order?: number;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'menu_items_category_id_fkey';
+            columns: ['category_id'];
+            isOneToOne: false;
+            referencedRelation: 'menu_categories';
+            referencedColumns: ['id'];
+          },
+        ];
       };
     };
-    Views: Record<string, never>;
-    Functions: Record<string, never>;
+    Views: {
+      [_ in never]: never;
+    };
+    Functions: {
+      [_ in never]: never;
+    };
     Enums: {
       order_status: OrderStatus;
       event_status: EventStatus;
     };
-    CompositeTypes: Record<string, never>;
+    CompositeTypes: {
+      [_ in never]: never;
+    };
   };
-}
+};
 
 export type Venue = Database['public']['Tables']['venues']['Row'];
 export type Event = Database['public']['Tables']['events']['Row'];
