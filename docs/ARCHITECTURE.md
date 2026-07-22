@@ -17,7 +17,7 @@ THOS GroupOrder is an enterprise event catering / group-ordering platform. Venue
 
 1. **Landing** (`/`) — brand entry, product overview, navigation into Admin / Kitchen / Guest flows.
 2. **Admin Dashboard** (`/admin`) — venues, events, guests, menu categories/items, order overview.
-3. **Kitchen Dashboard** (`/kitchen`) — live order queue with status transitions (`pending` → `preparing` → `ready` → `delivered` / `cancelled`).
+3. **Kitchen Dashboard** (`/admin/kitchen`) — live order queue with status transitions (`pending` → `preparing` → `ready` → `delivered` / `cancelled`).
 4. **Guest Ordering** (`/order/[token]`) — tokenized guest menu browsing and order placement (no login).
 
 ## Supabase integration

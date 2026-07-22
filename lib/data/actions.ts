@@ -19,7 +19,7 @@ export async function updateOrderStatus(orderId: string, status: OrderStatus): P
     return { ok: false, message: error.message };
   }
 
-  revalidatePath('/kitchen');
+  revalidatePath('/admin/kitchen');
   revalidatePath('/admin');
   return { ok: true, message: `Order marked ${status}.` };
 }
@@ -80,7 +80,7 @@ export async function placeGuestOrder(formData: FormData): Promise<ActionResult>
   }
 
   revalidatePath(`/order/${token}`);
-  revalidatePath('/kitchen');
+  revalidatePath('/admin/kitchen');
   revalidatePath('/admin');
   return { ok: true, message: 'Order submitted to the kitchen.' };
 }

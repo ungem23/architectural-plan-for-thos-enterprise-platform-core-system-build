@@ -15,7 +15,7 @@ export default function LandingPage() {
           <Link href="/admin" className={styles.primary}>
             Open Admin
           </Link>
-          <Link href="/kitchen" className={styles.secondary}>
+          <Link href="/admin/kitchen" className={styles.secondary}>
             Kitchen Board
           </Link>
         </div>

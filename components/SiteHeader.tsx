@@ -4,7 +4,7 @@ import styles from './SiteHeader.module.css';
 const links = [
   { href: '/', label: 'Home' },
   { href: '/admin', label: 'Admin' },
-  { href: '/kitchen', label: 'Kitchen' },
+  { href: '/admin/kitchen', label: 'Kitchen' },
 ];
 
 export function SiteHeader() {

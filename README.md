@@ -22,5 +22,5 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the system plan.
 | --- | --- |
 | `/` | Landing |
 | `/admin` | Admin Dashboard |
-| `/kitchen` | Kitchen Dashboard |
+| `/admin/kitchen` | Kitchen Dashboard |
 | `/order/[token]` | Guest Ordering |
