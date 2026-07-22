@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import styles from '@/app/page.module.css';
+import styles from './LandingPage.module.css';
 
 export function LandingPage() {
   return (
@@ -21,7 +21,7 @@ export function LandingPage() {
         </div>
       </div>
 
-      <div className={styles.heroVisual} aria-hidden="true">
+      <div className={styles.heroVisual}>
         <div className={styles.plate}>
           <span>Live event</span>
           <strong>Floor & kitchen in sync</strong>
@@ -31,5 +31,3 @@ export function LandingPage() {
     </div>
   );
 }
-
-export default LandingPage;

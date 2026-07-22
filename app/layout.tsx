@@ -28,10 +28,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en">
       <body className={`${display.variable} ${body.variable}`}>
-        <main id="thos-app">
-          <SiteHeader />
-          {children}
-        </main>
+        <SiteHeader />
+        {children}
       </body>
     </html>
   );

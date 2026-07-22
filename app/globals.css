@@ -36,13 +36,21 @@ a {
   color: inherit;
 }
 
-main {
+body > header,
+body > h1,
+body > [data-testid='thos-landing'],
+body > main {
   position: relative;
   z-index: 1;
   width: min(1120px, calc(100% - 2rem));
-  margin: 0 auto;
-  padding-bottom: 3.5rem;
+  margin-left: auto;
+  margin-right: auto;
   color: var(--ink);
+}
+
+body > [data-testid='thos-landing'],
+body > main {
+  padding-bottom: 3.5rem;
 }
 
 h1,
