@@ -1,0 +1,160 @@
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(260px, 0.9fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.menu,
+.cart {
+  background: rgba(255, 250, 243, 0.72);
+  border: 1px solid rgba(52, 36, 22, 0.1);
+  padding: 1.25rem;
+}
+
+.category + .category {
+  margin-top: 1.5rem;
+}
+
+.category h2,
+.cart h2,
+.history h3 {
+  margin: 0 0 0.85rem;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+}
+
+.category ul,
+.cartList,
+.history ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.85rem;
+}
+
+.category li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid rgba(52, 36, 22, 0.08);
+}
+
+.itemName {
+  margin: 0;
+  font-weight: 650;
+}
+
+.itemDesc {
+  margin: 0.25rem 0 0;
+  color: var(--ink-muted);
+  font-size: 0.9rem;
+}
+
+.price {
+  margin: 0.35rem 0 0;
+  color: var(--accent-deep);
+  font-weight: 600;
+}
+
+.qty {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  align-self: center;
+}
+
+.qty button {
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid rgba(52, 36, 22, 0.18);
+  background: #fff;
+  cursor: pointer;
+  font-size: 1.1rem;
+}
+
+.qty span {
+  min-width: 1.25rem;
+  text-align: center;
+  font-weight: 700;
+}
+
+.empty {
+  color: var(--ink-muted);
+  margin: 0;
+}
+
+.notes {
+  display: grid;
+  gap: 0.4rem;
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+}
+
+.notes textarea {
+  width: 100%;
+  resize: vertical;
+  border: 1px solid rgba(52, 36, 22, 0.16);
+  background: #fff;
+  padding: 0.65rem 0.75rem;
+  font: inherit;
+  color: var(--ink);
+}
+
+.cartFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.cartFooter button {
+  border: 0;
+  background: var(--accent);
+  color: #fffaf3;
+  font: inherit;
+  font-weight: 700;
+  padding: 0.7rem 1rem;
+  cursor: pointer;
+}
+
+.cartFooter button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.message {
+  margin: 0.85rem 0 0;
+  color: var(--accent-deep);
+  font-weight: 600;
+}
+
+.history {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px dashed rgba(52, 36, 22, 0.16);
+}
+
+.history li {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.9rem;
+}
+
+.historyStatus {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+@media (max-width: 860px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}
